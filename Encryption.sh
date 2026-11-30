@@ -1,4 +1,4 @@
-Encryption Commands:
+#!/bin/bash
 
 # Generate random keys:
 K=$(openssl rand -hex 32)

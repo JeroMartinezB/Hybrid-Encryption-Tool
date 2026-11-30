@@ -1,4 +1,4 @@
-Key generation commands:
+#!/bin/bash
 
 # Generate RSA-2048 private key protected by a passphrase:
 openssl genpkey \
@@ -10,7 +10,7 @@ openssl genpkey \
 # Lock down permissions:
 chmod 600 private.pem
 
-Extract the public key: (It requires the passphrase)
+# Extract the public key: (It requires the passphrase)
 openssl pkey \
   -in private.pem \
   -pubout \

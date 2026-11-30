@@ -1,4 +1,4 @@
-Decryption Commands:
+#!/bin/bash
 
 # Extract package:
 tar -xf package.tar
