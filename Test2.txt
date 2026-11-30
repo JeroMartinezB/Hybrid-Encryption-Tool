@@ -1,0 +1,11 @@
+DECRYPTION WITH THE WRONG PRIVATE KEY
+cd ..
+mkdir wrong-key
+cd wrong-key
+
+cp ../roundtrip/17/package.tar .
+cp ../Decryption.sh .
+cp ../KeyGeneration.sh .
+
+bash KeyGeneration.sh
+bash Decryption.sh

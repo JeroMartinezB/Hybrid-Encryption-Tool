@@ -1,0 +1,33 @@
+ROUND TRIP ENCRYPTION DECRYPTION
+mkdir -p roundtrip
+cd roundtrip
+
+for size in 0 1 15 16 17 1000000
+do
+    mkdir -p "$size"
+    cd "$size"
+
+    # Generate a test file of the required size
+    head -c "$size" /dev/urandom > test.txt
+
+    # Copy the encryption/decryption scripts and keys
+    cp ../../Encryption.sh .
+    cp ../../Decryption.sh .
+    cp ../../private.pem .
+    cp ../../public.pem .
+
+    # Encrypt and decrypt
+    bash Encryption.sh
+    bash Decryption.sh
+
+    # Compare original and recovered files
+    if cmp -s test.txt recovered.txt; then
+        echo "$size bytes: PASS"
+    else
+        echo "$size bytes: FAIL"
+    fi
+
+    cd ..
+done
+
+cd ..

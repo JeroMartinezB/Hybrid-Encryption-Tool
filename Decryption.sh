@@ -10,7 +10,7 @@ openssl pkeyutl \
   -pkeyopt rsa_padding_mode:oaep \
   -pkeyopt rsa_oaep_md:sha256 \
   -in keys.wrapped \
-  -out keys.bin
+  -out keys.bin || exit 1
 
 # Read keys:
 K=$(sed -n '1p' keys.bin)
@@ -39,7 +39,7 @@ b=open('tag_check.bin','rb').read()
 
 if not hmac.compare_digest(a,b):
     print('ERROR HMAC verification failed')
-    sys.exit(1)"
+    sys.exit(1)" || exit 1
 
 # Only if verification succeeds:
 openssl enc -d -aes-256-cbc \
