@@ -5,8 +5,11 @@ How to use:
 - Run: sed -i 's/\r$//' fileName --> for each of the .sh files
 - Compile each sh file: chmod +x fileName
 - Run: 
+
     ./KeyGeneration (Asks for a passphrase)
+
     ./Encryption
+    
     ./Decryption (Asks for the passphrase)
 
 Testing: ...
