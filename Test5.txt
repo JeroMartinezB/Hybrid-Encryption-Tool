@@ -1,0 +1,27 @@
+REUSING AN IV
+
+cd ..
+mkdir iv-reuse
+cd iv-reuse
+
+python3 - <<'PY'
+open('file1.txt', 'wb').write(b'COMMON-HEADER-01' + b'A' * 16)
+open('file2.txt', 'wb').write(b'COMMON-HEADER-01' + b'B' * 16)
+PY
+
+K=$(openssl rand -hex 32)
+IV=$(openssl rand -hex 16)
+
+openssl enc -aes-256-cbc \
+  -K "$K" -iv "$IV" \
+  -in file1.txt -out file1.enc
+
+openssl enc -aes-256-cbc \
+  -K "$K" -iv "$IV" \
+  -in file2.txt -out file2.enc
+
+cmp -n 16 file1.enc file2.enc && echo "First ciphertext blocks are identical"
+
+head -c 16 file1.enc | xxd
+head -c 16 file2.enc | xxd
+

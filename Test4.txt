@@ -1,0 +1,42 @@
+REMOVE THE MAC
+cd ../..
+mkdir no-mac
+cd no-mac
+
+cp ../Encryption.sh .
+cp ../private.pem .
+cp ../public.pem .
+
+python3 -c "open('test.txt','wb').write(bytes(range(64)))"
+
+bash Encryption.sh
+
+tar -xf package.tar
+
+python3 -c "p='iv_cipher.bin'; b=bytearray(open(p,'rb').read()); b[32]^=1; open(p,'wb').write(b)"
+
+openssl pkeyutl \
+  -decrypt \
+  -inkey private.pem \
+  -pkeyopt rsa_padding_mode:oaep \
+  -pkeyopt rsa_oaep_md:sha256 \
+  -in keys.wrapped \
+  -out keys.bin
+
+K=$(sed -n '1p' keys.bin)
+MK=$(sed -n '2p' keys.bin)
+
+head -c 16 iv_cipher.bin > iv.bin
+IV=$(xxd -p iv.bin | tr -d '\n')
+
+tail -c +17 iv_cipher.bin > ciphertext.bin
+
+openssl enc -d -aes-256-cbc \
+  -K "$K" \
+  -iv "$IV" \
+  -in ciphertext.bin \
+  -out recovered.txt
+
+xxd -g 1 -c 16 test.txt
+
+xxd -g 1 -c 16 recovered.txt
