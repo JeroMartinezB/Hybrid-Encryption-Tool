@@ -1,6 +1,5 @@
 REUSING AN IV
 
-cd ..
 mkdir iv-reuse
 cd iv-reuse
 

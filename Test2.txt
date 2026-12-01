@@ -1,5 +1,4 @@
 DECRYPTION WITH THE WRONG PRIVATE KEY
-cd ..
 mkdir wrong-key
 cd wrong-key
 
