@@ -1,5 +1,4 @@
 FLIP ONE BIT IN EACH COMPONENT
-cd ..
 mkdir -p tampering/{wrapped,iv,ciphertext,tag}
 
 for part in wrapped iv ciphertext tag
