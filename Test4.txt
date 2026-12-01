@@ -1,5 +1,4 @@
 REMOVE THE MAC
-cd ../..
 mkdir no-mac
 cd no-mac
 
