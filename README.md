@@ -12,5 +12,11 @@ How to use:
     
     ./Decryption (Asks for the passphrase)
 
-Testing: ...
+Testing: 
+
+- Test 1: Compares Round Trip encryption and decryption
+- Test 2: Tests decryption with the wrong private key
+- Test 3: Flips one bit in each component (wrapped keys, IV, ciphertext, tag)
+- Test 4: Experiment removing the MAC and analyzing the output
+- Test 5: Reuse the key and IV and show how the output
 
